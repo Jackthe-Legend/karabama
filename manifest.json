@@ -1,0 +1,16 @@
+{
+  "name": "کاراباما",
+  "short_name": "کاراباما",
+  "description": "ثبت کارکرد ماهانه با تقویم شمسی و خروجی اکسل",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7FB",
+  "theme_color": "#4F5BD5",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

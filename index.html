@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#4F5BD5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>کاراباما</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<div id="app">
+  <!-- ═══ صفحه‌ی اصلی: تقویم ═══ -->
+  <div class="screen active" id="screen-home">
+    <header class="hero">
+      <div class="hero-text">
+        <h1>کاراباما</h1>
+        <p>ثبت کارکرد، ساده و دقیق</p>
+      </div>
+      <nav class="hero-actions">
+        <button class="icon-btn" id="nav-report" aria-label="گزارش" title="گزارش چندماهه">📊</button>
+        <button class="icon-btn" id="nav-export" aria-label="خروجی اکسل" title="خروجی اکسل">📥</button>
+        <button class="icon-btn" id="nav-settings" aria-label="تنظیمات" title="تنظیمات">⚙️</button>
+      </nav>
+    </header>
+
+    <div class="month-nav card">
+      <button class="mnav-btn" id="month-next" aria-label="ماه بعد">›</button>
+      <div class="mnav-title">
+        <strong id="month-title">—</strong>
+        <span class="hint">برای رفتن به امروز لمس کنید</span>
+      </div>
+      <button class="mnav-btn" id="month-prev" aria-label="ماه قبل">‹</button>
+    </div>
+
+    <div class="summary card">
+      <div class="sum-item">
+        <span class="sum-icon" style="--c: var(--ok)">✅</span>
+        <span class="sum-label">روز سرکار</span>
+        <strong class="sum-value" id="sum-days">۰</strong>
+      </div>
+      <div class="sum-sep"></div>
+      <div class="sum-item">
+        <span class="sum-icon" style="--c: var(--brand)">⏱️</span>
+        <span class="sum-label">جمع ساعت</span>
+        <strong class="sum-value" id="sum-hours">۰</strong>
+      </div>
+      <div class="sum-sep"></div>
+      <div class="sum-item">
+        <span class="sum-icon" style="--c: var(--amber)">💰</span>
+        <span class="sum-label">مبلغ ماه</span>
+        <strong class="sum-value" id="sum-amount">۰</strong>
+      </div>
+    </div>
+
+    <div class="calendar card">
+      <div class="cal-head">
+        <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ صفحه‌ی روز ═══ -->
+  <div class="screen" id="screen-day">
+    <header class="page-head">
+      <button class="back-btn" id="day-back">→</button>
+      <h2 id="day-title">—</h2>
+      <button class="icon-btn subtle" id="day-delete" aria-label="حذف">🗑️</button>
+    </header>
+    <div class="page-body">
+      <label class="work-toggle card">
+        <div>
+          <strong>رفتم سرکار</strong>
+          <span class="hint">با فعال کردن، این روز در تقویم تیک می‌خورد</span>
+        </div>
+        <input type="checkbox" id="day-worked" class="switch">
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>ساعت کارکرد</span>
+          <input type="text" inputmode="decimal" id="day-hours" placeholder="۸">
+          <em>ساعت</em>
+        </label>
+        <label class="field">
+          <span>دستمزد هر ساعت</span>
+          <input type="text" inputmode="numeric" id="day-rate" placeholder="۰">
+          <em>تومان</em>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>یادداشت (اختیاری)</span>
+        <textarea id="day-note" rows="2" placeholder="مثلاً: اضافه‌کاری داشتم"></textarea>
+      </label>
+
+      <div class="amount-preview card accent" id="day-amount-card">
+        <span>مبلغ این روز</span>
+        <strong id="day-amount">۰ تومان</strong>
+      </div>
+
+      <div class="chips" id="day-chips"></div>
+
+      <button class="btn primary" id="day-save">ذخیره</button>
+    </div>
+  </div>
+
+  <!-- ═══ صفحه‌ی گزارش ═══ -->
+  <div class="screen" id="screen-report">
+    <header class="page-head">
+      <button class="back-btn" id="report-back">→</button>
+      <h2>گزارش چندماهه</h2>
+      <span></span>
+    </header>
+    <div class="page-body">
+      <div class="range-row card">
+        <span>بازه‌ی گزارش:</span>
+        <div class="seg" id="report-range">
+          <button data-v="3">۳ ماه</button>
+          <button data-v="6" class="on">۶ ماه</button>
+          <button data-v="12">۱۲ ماه</button>
+        </div>
+      </div>
+
+      <div class="stat-chips" id="report-chips"></div>
+
+      <div class="metric-row">
+        <strong>نمودار <span id="metric-name" style="color:var(--brand)">مبلغ ماهانه</span></strong>
+        <div class="seg small" id="report-metric">
+          <button data-v="amount" class="on">مبلغ</button>
+          <button data-v="hours">ساعت</button>
+          <button data-v="days">روز</button>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-wrap"><canvas id="report-chart"></canvas></div>
+        <div class="empty" id="report-empty" hidden>
+          <span class="empty-icon">📈</span>
+          <p>در این بازه داده‌ای ثبت نشده</p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">جزئیات ماه‌ها</h3>
+      <div id="report-rows"></div>
+    </div>
+  </div>
+
+  <!-- ═══ صفحه‌ی خروجی اکسل ═══ -->
+  <div class="screen" id="screen-export">
+    <header class="page-head">
+      <button class="back-btn" id="export-back">→</button>
+      <h2>خروجی اکسل</h2>
+      <span></span>
+    </header>
+    <div class="page-body">
+      <div class="month-nav card">
+        <button class="mnav-btn" id="export-prev">›</button>
+        <div class="mnav-title"><strong id="export-month">—</strong></div>
+        <button class="mnav-btn" id="export-next">‹</button>
+      </div>
+
+      <h3 class="sec-title">فیلدهای خروجی</h3>
+      <div class="card switch-list" id="export-fields">
+        <label class="switch-row"><span>تاریخ (شمسی)</span><input type="checkbox" class="switch" data-field="date" checked></label>
+        <label class="switch-row"><span>روز هفته</span><input type="checkbox" class="switch" data-field="dayname" checked></label>
+        <label class="switch-row"><span>ساعت کارکرد</span><input type="checkbox" class="switch" data-field="hours" checked></label>
+        <label class="switch-row"><span>دستمزد هر ساعت</span><input type="checkbox" class="switch" data-field="rate" checked></label>
+        <label class="switch-row"><span>مبلغ</span><input type="checkbox" class="switch" data-field="amount" checked></label>
+        <label class="switch-row"><span>یادداشت</span><input type="checkbox" class="switch" data-field="note"></label>
+      </div>
+
+      <button class="btn primary" id="export-btn">ساخت و دانلود فایل اکسل</button>
+      <p class="hint center" id="export-status"></p>
+    </div>
+  </div>
+
+  <!-- ═══ صفحه‌ی تنظیمات ═══ -->
+  <div class="screen" id="screen-settings">
+    <header class="page-head">
+      <button class="back-btn" id="settings-back">→</button>
+      <h2>تنظیمات</h2>
+      <span></span>
+    </header>
+    <div class="page-body">
+      <h3 class="sec-title">پیش‌فرض‌های روز کاری</h3>
+      <div class="field-row">
+        <label class="field">
+          <span>ساعت پیش‌فرض هر روز</span>
+          <input type="text" inputmode="decimal" id="set-hours">
+          <em>ساعت</em>
+        </label>
+        <label class="field">
+          <span>نرخ پیش‌فرض هر ساعت</span>
+          <input type="text" inputmode="numeric" id="set-rate">
+          <em>تومان</em>
+        </label>
+      </div>
+      <button class="btn tonal" id="set-save">ذخیره‌ی پیش‌فرض‌ها</button>
+
+      <h3 class="sec-title">نمایش و تم</h3>
+      <div class="card switch-list" id="theme-list">
+        <label class="switch-row radio"><span>روشن</span><input type="radio" name="theme" value="light"></label>
+        <label class="switch-row radio"><span>تیره</span><input type="radio" name="theme" value="dark"></label>
+        <label class="switch-row radio"><span>طبق سیستم</span><input type="radio" name="theme" value="system" checked></label>
+      </div>
+
+      <h3 class="sec-title">پشتیبان‌گیری</h3>
+      <div class="backup-row">
+        <button class="btn tonal" id="backup-btn">💾 خروجی پشتیبان (فایل)</button>
+        <button class="btn tonal" id="restore-btn">📥 بازیابی از فایل پشتیبان</button>
+        <input type="file" id="restore-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="hint" id="backup-status">پشتیبان‌گیری می‌کند تا هیچ داده‌ای حتی با عوض‌کردن گوشی از بین نرود.</p>
+
+      <div class="about card">
+        <span class="empty-icon">📘</span>
+        <div>
+          <strong>کاراباما</strong>
+          <p class="hint">ثبت کارکرد ماهانه با تقویم شمسی و خروجی اکسل — نسخه‌ی ۱.۱.۰</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="chart.umd.js?v=5"></script>
+<script src="xlsx.full.min.js?v=5"></script>
+<script src="jalaali.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script src="ui.js?v=5"></script>
+</body>
+</html>
